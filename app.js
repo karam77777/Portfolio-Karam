@@ -1,3 +1,8 @@
+/* ── ROUTING CHECK FOR /admin or #admin ── */
+if (window.location.hash === '#admin') {
+  window.location.href = 'admin.html';
+}
+
 /* ── VISITOR COUNTER ── */
 (function() {
   const el = document.getElementById('visitorCount');
@@ -220,71 +225,18 @@ document.getElementById('lbImg')?.addEventListener('mousemove', function(e) {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
 /* ── SOCIAL MEDIA POSTS CAROUSEL ENGINE ── */
-(function initSocialMediaCarousel() {
+window.initSocialMediaCarousel = function() {
   const container = document.getElementById('smCarousel');
   const wrapper = document.getElementById('smCarouselWrapper');
   if (!container || !wrapper) return;
 
-  const socialMediaImages = [
-    'Portfolio/Social Media/1%20(1).jpg',
-    'Portfolio/Social Media/1%20(3).jpg',
-    'Portfolio/Social Media/1%20(4).jpg',
-    'Portfolio/Social Media/1%20(5).jpg',
-    'Portfolio/Social Media/1%20(6).jpg',
-    'Portfolio/Social Media/2%20(1).jpg',
-    'Portfolio/Social Media/2%20(2).jpg',
-    'Portfolio/Social Media/2%20(5).jpg',
-    'Portfolio/Social Media/2%20(6).jpg',
-    'Portfolio/Social Media/2%20(7).jpg',
-    'Portfolio/Social Media/2%20(8).jpg',
-    'Portfolio/Social Media/2%20(9).jpg',
-    'Portfolio/Social Media/3%20(1).jpg',
-    'Portfolio/Social Media/3%20(5).jpg',
-    'Portfolio/Social Media/3%20(6).jpg',
-    'Portfolio/Social Media/3%20(7).jpg',
-    'Portfolio/Social Media/3%20(8).jpg',
-    'Portfolio/Social Media/4%20(1).jpg',
-    'Portfolio/Social Media/4%20(1).png',
-    'Portfolio/Social Media/4%20(2).jpg',
-    'Portfolio/Social Media/4%20(3).jpg',
-    'Portfolio/Social Media/4%20(7).png',
-    'Portfolio/Social Media/4%20(8).png',
-    'Portfolio/Social Media/4%20(9).png',
-    'Portfolio/Social Media/4%20(10).png',
-    'Portfolio/Social Media/4%20(11).png',
-    'Portfolio/Social Media/5%20(1).jpg',
-    'Portfolio/Social Media/5%20(3).jpg',
-    'Portfolio/Social Media/5%20(4).jpg',
-    'Portfolio/Social Media/5%20(5).jpg',
-    'Portfolio/Social Media/5%20(6).jpg',
-    'Portfolio/Social Media/5%20(7).jpg',
-    'Portfolio/Social Media/5%20(8).jpg',
-    'Portfolio/Social Media/5%20(9).jpg',
-    'Portfolio/Social Media/5%20(10).jpg',
-    'Portfolio/Social Media/6%20(1).jpg',
-    'Portfolio/Social Media/6%20(2).jpg',
-    'Portfolio/Social Media/6%20(3).jpg',
-    'Portfolio/Social Media/6%20(4).jpg',
-    'Portfolio/Social Media/6%20(5).jpg',
-    'Portfolio/Social Media/6%20(6).jpg',
-    'Portfolio/Social Media/6%20(7).jpg',
-    'Portfolio/Social Media/6%20(8).jpg',
-    'Portfolio/Social Media/6%20(9).jpg',
-    'Portfolio/Social Media/6%20(10).jpg',
-    'Portfolio/Social Media/7%20(1).jpg',
-    'Portfolio/Social Media/7%20(2).jpg',
-    'Portfolio/Social Media/7%20(3).jpg',
-    'Portfolio/Social Media/7%20(4).jpg',
-    'Portfolio/Social Media/8%20(1).jpg',
-    'Portfolio/Social Media/8%20(2).jpg',
-    'Portfolio/Social Media/8%20(3).jpg',
-    'Portfolio/Social Media/8%20(4).jpg'
-  ];
+  // Load dynamically from PortfolioData
+  const socialMediaProjects = window.PortfolioData ? window.PortfolioData.getByCategory('socialMedia') : [];
 
   // Render cards
-  container.innerHTML = socialMediaImages.map((src, i) => `
-    <div class="portfolio-card" data-idx="${i}" style="--idx: ${i}" onclick="openLB('${src}', 'Social Media Design')">
-      <img src="${src}" alt="Social Media Post ${i+1}" loading="lazy" />
+  container.innerHTML = socialMediaProjects.map((item, i) => `
+    <div class="portfolio-card" data-idx="${i}" style="--idx: ${i}" onclick="openLB('${item.image}', '${(item.title || 'Social Media Design').replace(/'/g, "\\'")}')">
+      <img src="${item.image}" alt="${(item.title || 'Social Media Post').replace(/"/g, '&quot;')}" loading="lazy" onerror="this.src='KARAM LOGO Circle.png'" />
     </div>
   `).join('');
 
@@ -370,33 +322,20 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbo
     const walk = (x - startX) * 1.5;
     wrapper.scrollLeft = scrollLeft - walk;
   });
-})();
+};
 
 /* ── VIDEO REELS CAROUSEL ENGINE ── */
-(function initReelsCarousel() {
+window.initReelsCarousel = function() {
   const container = document.getElementById('reelsCarousel');
   const wrapper = document.getElementById('reelsCarouselWrapper');
   if (!container || !wrapper) return;
 
-  const reelsVideos = [
-    { src: 'Portfolio/Reels/100ج تكفي تبدأ محفظة استثمارية ناجحة؟.mp4', poster: 'Portfolio/Reels/Cover/100ج تكفي تبدأ محفظة استثمارية ناجحة؟.jpg', title: ' تكفي تبدأ محفظة استثمارية ناجحة؟ ' },
-    { src: 'Portfolio/Reels/5 أخطاء في البورصة.mp4', poster: 'Portfolio/Reels/Cover/5 أخطاء في البورصة.jpg', title: ' خمس أخطاء في البورصة' },
-    { src: 'Portfolio/Reels/الأسهم الاسلامية الجزء الـ1.mp4', poster: 'Portfolio/Reels/Cover/الأسهم الاسلامية الجزء الـ1.jpg', title: 'الأسهم الاسلامية الجزء الـ1' },
-    { src: 'Portfolio/Reels/الأسهم الاسلامية الجزء الـ2.mp4', poster: 'Portfolio/Reels/Cover/الأسهم الاسلامية الجزء الـ2.jpg', title: 'الأسهم الاسلامية الجزء الـ2' },
-    { src: 'Portfolio/Reels/الذهب 2.mp4', poster: 'Portfolio/Reels/Cover/الذهب 2.jpg', title: 'الذهب 2' },
-    { src: 'Portfolio/Reels/العاطفة أخطر عدو للمستثمر.mp4', poster: 'Portfolio/Reels/Cover/العاطفة أخطر عدو للمستثمر.jpeg', title: 'العاطفة أخطر عدو للمستثمر' },
-    { src: 'Portfolio/Reels/القيمه العادله (1).mp4', poster: 'Portfolio/Reels/Cover/القيمه العادله (1).jpg', title: 'القيمه العادله (1)' },
-    { src: 'Portfolio/Reels/القيمة العادلة (2).mp4', poster: 'Portfolio/Reels/Cover/القيمة العادلة (2).png', title: 'القيمة العادلة (2)' },
-    { src: 'Portfolio/Reels/القيمة العادلة (3).mp4', poster: 'Portfolio/Reels/Cover/القيمة العادلة (3).jpg', title: 'القيمة العادلة (3)' },
-    { src: 'Portfolio/Reels/القيمة العادلة (4).mp4', poster: 'Portfolio/Reels/Cover/القيمة العادلة (4).jpg', title: 'القيمة العادلة (4)' },
-    { src: 'Portfolio/Reels/شهادة الـ18.mp4', poster: 'Portfolio/Reels/Cover/شهادة الـ18.jpg', title: '%شهادة الـ18' },
-    { src: 'Portfolio/Reels/قصه بشمهندس احمد.mp4', poster: 'Portfolio/Reels/Cover/قصه بشمهندس احمد.jpg', title: 'قصه بشمهندس احمد' },
-    { src: 'Portfolio/Reels/يعني اية توزيعات ارباح او كوبونات.mp4', poster: 'Portfolio/Reels/Cover/يعني اية توزيعات ارباح او كوبونات.jpg', title: 'يعني اية توزيعات ارباح او كوبونات' }
-  ];
+  // Load dynamically from PortfolioData
+  const reelsVideos = window.PortfolioData ? window.PortfolioData.getByCategory('reels') : [];
 
   container.innerHTML = reelsVideos.map((item, i) => `
-    <div class="portfolio-card reels-card" data-idx="${i}" style="--idx: ${i}" onclick="openLB('${item.src}', '${item.title}')">
-      <video src="${item.src}" poster="${item.poster}" muted loop playsinline preload="metadata"></video>
+    <div class="portfolio-card reels-card" data-idx="${i}" style="--idx: ${i}" onclick="openLB('${item.videoUrl}', '${(item.title || 'Video Reel').replace(/'/g, "\\'")}')">
+      <video src="${item.videoUrl}" poster="${item.poster}" muted loop playsinline preload="metadata"></video>
       <div class="reels-play-badge"><i class="fas fa-play"></i></div>
       <div class="pinfo" style="position:absolute;bottom:10px;left:10px;right:10px;z-index:4;background:rgba(18,18,14,0.85);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:8px 10px;text-align:center;">
         <div class="ptitle" style="font-size:0.85rem;color:var(--white);font-weight:700;">${item.title}</div>
@@ -487,8 +426,151 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbo
     const x = e.pageX - wrapper.offsetLeft;
     wrapper.scrollLeft = scrollLeft - (x - startX) * 1.5;
   });
-})();
+};
 
+/* ── DYNAMIC CATEGORIES RENDERING (PRINT, BRANDING, BROCHURE, PACKAGING) ── */
+window.initDynamicCategories = function() {
+  if (!window.PortfolioData) return;
+
+  function renderCategoryCards(items, gridId, countId, defaultSub) {
+    const grid = document.getElementById(gridId);
+    const countEl = document.getElementById(countId);
+
+    if (countEl) {
+      countEl.textContent = `${items.length} piece${items.length === 1 ? '' : 's'}`;
+    }
+
+    if (grid) {
+      if (items.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;color:var(--gray);font-size:0.9rem;padding:20px;text-align:center;">No items found in this section.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <div class="pcard" onclick="openLB('${item.image}', '${(item.title || defaultSub).replace(/'/g, "\\'")}')">
+          <div class="pimg">
+            <img src="${item.image}" alt="${(item.title || defaultSub).replace(/"/g, '&quot;')}" loading="lazy" onerror="this.src='KARAM LOGO Circle.png'" />
+            <div class="poverlay"><i class="fas fa-expand-alt"></i></div>
+          </div>
+          <div class="pinfo">
+            <div class="pcat">${item.subCategory || defaultSub}</div>
+            <div class="ptitle">${item.title}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  // 1. Print Design
+  const printItems = PortfolioData.getByCategory('print');
+  renderCategoryCards(printItems, 'printGrid', 'printCount', 'Print Design');
+
+  // 2. Visual Identity
+  const viItems = PortfolioData.getByCategory('visualIdentity');
+  renderCategoryCards(viItems, 'viGrid', 'viCount', 'Visual Identity');
+
+  // 3. Brochure & Book
+  const bbItems = PortfolioData.getByCategory('brochure');
+  renderCategoryCards(bbItems, 'brochureGrid', 'brochureCount', 'Brochure');
+
+  // 4. Package Design & Advertising
+  const pkgItems = PortfolioData.getByCategory('package');
+  renderCategoryCards(pkgItems, 'packageGrid', 'packageCount', 'Packaging');
+
+  // 5. Custom Categories added dynamically from Admin Dashboard
+  const catsContainer = document.getElementById('dynamicPortfolioCategories');
+  if (catsContainer && typeof PortfolioData.getCustomCategories === 'function') {
+    // Clear previously rendered custom sections to avoid duplicates on cloud refresh
+    catsContainer.querySelectorAll('.custom-cat-section').forEach(el => el.remove());
+
+    const customCats = PortfolioData.getCustomCategories();
+    customCats.forEach(cat => {
+      const items = PortfolioData.getByCategory(cat.id);
+      if (items.length === 0) return; // Only show on public site when it has at least 1 project
+
+      const section = document.createElement('div');
+      section.className = 'port-cat-section custom-cat-section';
+      section.id = 'section_' + cat.id;
+
+      const isVideo = cat.type === 'video';
+      const unitLabel = isVideo
+        ? `${items.length} video${items.length === 1 ? '' : 's'}`
+        : `${items.length} piece${items.length === 1 ? '' : 's'}`;
+
+      const cardsHtml = items.map(item => {
+        const safeTitle = (item.title || cat.enName).replace(/'/g, "\\'");
+        const safeAlt = (item.title || cat.enName).replace(/"/g, '&quot;');
+
+        if (isVideo) {
+          const poster = item.poster || 'KARAM LOGO Circle.png';
+          return `
+            <div class="pcard" onclick="openLB('${item.videoUrl}', '${safeTitle}')">
+              <div class="pimg">
+                <video src="${item.videoUrl}" poster="${poster}" muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+                <div class="poverlay" style="opacity:1;background:rgba(11,11,9,0.28);"><i class="fas fa-play"></i></div>
+              </div>
+              <div class="pinfo">
+                <div class="pcat">${item.subCategory || cat.enName}</div>
+                <div class="ptitle">${item.title}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="pcard" onclick="openLB('${item.image}', '${safeTitle}')">
+            <div class="pimg">
+              <img src="${item.image}" alt="${safeAlt}" loading="lazy" onerror="this.src='KARAM LOGO Circle.png'" />
+              <div class="poverlay"><i class="fas fa-expand-alt"></i></div>
+            </div>
+            <div class="pinfo">
+              <div class="pcat">${item.subCategory || cat.enName}</div>
+              <div class="ptitle">${item.title}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      section.innerHTML = `
+        <div class="port-cat-title">
+          <span class="pcat-big">${cat.enName}</span>
+          <span class="port-cat-count">${unitLabel}</span>
+        </div>
+        <div class="port-grid ${items.length === 3 ? 'port-grid-3' : ''}">
+          ${cardsHtml}
+        </div>
+      `;
+
+      // Hover preview for video cards inside custom video categories
+      if (isVideo) {
+        section.querySelectorAll('.pcard').forEach(card => {
+          const vid = card.querySelector('video');
+          if (!vid) return;
+          card.addEventListener('mouseenter', () => vid.play().catch(() => {}));
+          card.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
+        });
+      }
+
+      catsContainer.appendChild(section);
+    });
+  }
+};
+
+// Initial synchronous render from cache/defaults
+window.initSocialMediaCarousel();
+window.initReelsCarousel();
+window.initDynamicCategories();
+
+// Background fetch from Firebase Firestore Cloud if configured
+if (window.PortfolioData && PortfolioData.isCloudReady()) {
+  PortfolioData.fetchFromCloud().then(cloudItems => {
+    if (cloudItems !== null) {
+      window.initSocialMediaCarousel();
+      window.initReelsCarousel();
+      window.initDynamicCategories();
+    }
+  }).catch(() => {});
+}
 
 /* ── CONTACT FORM (WHATSAPP REDIRECT) ── */
 function sendMsg(e){

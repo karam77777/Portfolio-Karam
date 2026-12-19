@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم السحابية | معرض أعمال كرم شمعة</title>
+  <link rel="icon" type="image/png" href="KARAM LOGO Circle.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg: #0B0B09;
+      --bg2: #12120F;
+      --card: #181814;
+      --card-hover: #22221C;
+      --accent: #747434;
+      --accent-glow: #A8A850;
+      --accent-d: #4A4A20;
+      --white: #FFFFFF;
+      --gray: #A0A090;
+      --muted: #555545;
+      --border: #262620;
+      --border-accent: rgba(168, 168, 80, 0.4);
+      --danger: #e74c3c;
+      --danger-hover: #c0392b;
+      --success: #2ecc71;
+      --cloud: #3ecf8e;
+      --font-ar: 'Cairo', sans-serif;
+      --font-en: 'Outfit', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-ar);
+      min-height: 100vh;
+      line-height: 1.6;
+      background-image: radial-gradient(circle at 15% 15%, rgba(116, 116, 52, 0.08) 0%, transparent 40%),
+                        radial-gradient(circle at 85% 85%, rgba(168, 168, 80, 0.05) 0%, transparent 45%);
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* Utilities */
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+      font-family: var(--font-ar);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-glow) 100%);
+      color: #000;
+      box-shadow: 0 4px 18px rgba(168, 168, 80, 0.25);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 6px 24px rgba(168, 168, 80, 0.45);
+      transform: translateY(-2px);
+    }
+    .btn-cloud {
+      background: rgba(62, 207, 142, 0.15);
+      border-color: rgba(62, 207, 142, 0.4);
+      color: #3ecf8e;
+    }
+    .btn-cloud:hover {
+      background: #3ecf8e;
+      color: #000;
+    }
+    .btn-secondary {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--white);
+    }
+    .btn-secondary:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+    .btn-danger {
+      background: rgba(231, 76, 60, 0.15);
+      border-color: rgba(231, 76, 60, 0.4);
+      color: #ff7675;
+    }
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+    }
+
+    /* ── AUTH SCREEN ── */
+    #authOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 11, 9, 0.95);
+      backdrop-filter: blur(20px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(116, 116, 52, 0.15);
+      animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .login-logo {
+      width: 130px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 10px rgba(168, 168, 80, 0.3));
+    }
+    .login-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .login-subtitle {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+      text-align: right;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--gray);
+    }
+    .input-wrapper {
+      position: relative;
+    }
+    .form-control {
+      width: 100%;
+      background: #0E0E0C;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: var(--white);
+      font-family: var(--font-ar);
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--accent-glow);
+      box-shadow: 0 0 15px rgba(168, 168, 80, 0.2);
+    }
+    .password-toggle {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+      cursor: pointer;
+    }
+    .auth-error {
+      color: #ff7675;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      display: none;
+      font-weight: 600;
+    }
+
+    /* ── HEADER ── */
+    .admin-header {
+      background: rgba(18, 18, 15, 0.85);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 0;
+    }
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-side {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+    }
+    .brand-info h1 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Cloud Status Pill */
+    .cloud-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid;
+    }
+    .cloud-status-badge.connected {
+      background: rgba(62, 207, 142, 0.12);
+      border-color: rgba(62, 207, 142, 0.4);
+      color: #3ecf8e;
+    }
+    .cloud-status-badge.offline {
+      background: rgba(241, 196, 15, 0.12);
+      border-color: rgba(241, 196, 15, 0.4);
+      color: #f1c40f;
+    }
+    .cloud-status-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .brand-info p {
+      font-size: 0.82rem;
+      color: var(--gray);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ── SEED BANNER ── */
+    .cloud-banner {
+      background: linear-gradient(90deg, rgba(62, 207, 142, 0.15) 0%, rgba(116, 116, 52, 0.15) 100%);
+      border: 1px solid rgba(62, 207, 142, 0.35);
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cloud-banner-txt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .cloud-banner-txt i {
+      font-size: 1.4rem;
+      color: #3ecf8e;
+    }
+
+    /* ── STATS CARDS ── */
+    .stats-section {
+      padding: 24px 0 10px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .stat-card:hover, .stat-card.active {
+      border-color: var(--accent-glow);
+      background: var(--card-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(116, 116, 52, 0.15);
+      color: var(--accent-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .stat-info .stat-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      font-family: var(--font-en);
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .stat-info .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--gray);
+      font-weight: 600;
+    }
+
+    /* ── TOOLBAR (SEARCH + FILTERS + ADD BUTTON) ── */
+    .toolbar-section {
+      padding: 16px 0;
+    }
+    .toolbar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      background: #0E0E0C;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 42px 12px 16px;
+      color: var(--white);
+      font-family: var(--font-ar);
+      font-size: 0.92rem;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+    .search-box input:focus {
+      border-color: var(--accent-glow);
+      box-shadow: 0 0 15px rgba(168, 168, 80, 0.15);
+    }
+    .search-box i {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+      pointer-events: none;
+    }
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      background: #0E0E0C;
+      border: 1px solid var(--border);
+      color: var(--gray);
+      padding: 7px 15px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn:hover {
+      color: var(--white);
+      border-color: var(--muted);
+    }
+    .pill-btn.active {
+      background: rgba(168, 168, 80, 0.15);
+      border-color: var(--accent-glow);
+      color: var(--accent-glow);
+    }
+
+    /* ── PROJECTS GRID ── */
+    .projects-section {
+      padding: 10px 0 60px;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .p-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .p-item:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+    }
+    .p-thumb-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #000;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .p-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .p-item:hover .p-thumb {
+      transform: scale(1.05);
+    }
+    .p-video-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+    .p-cat-tag {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(18, 18, 14, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-glow);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .p-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .p-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .p-meta {
+      font-size: 0.8rem;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .p-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .p-actions button {
+      flex: 1;
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+    }
+    .empty-state i {
+      font-size: 3rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .empty-state h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .empty-state p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    /* ── MODALS ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--card);
+      border: 1px solid var(--border-accent);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.9);
+      animation: modalSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    @keyframes modalSlide {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    .modal-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--gray);
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .modal-close:hover {
+      color: var(--white);
+    }
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    /* Live Preview Box in Modal */
+    .preview-box {
+      width: 100%;
+      height: 180px;
+      background: #0E0E0C;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      margin-top: 6px;
+    }
+    .preview-box img, .preview-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .preview-box .placeholder {
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── TOAST NOTIFICATIONS ── */
+    .toast-container {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast {
+      background: rgba(22, 22, 18, 0.95);
+      border: 1px solid var(--border-accent);
+      color: var(--white);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateX(-50px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast.show {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    .toast.toast-success i { color: var(--success); }
+    .toast.toast-error i { color: var(--danger); }
+    .toast.toast-info i { color: var(--accent-glow); }
+    .toast.toast-cloud i { color: var(--cloud); }
+
+    /* File upload button styling */
+    .file-upload-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .file-upload-row .btn-upload {
+      flex-shrink: 0;
+    }
+    .upload-spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- ── AUTH LOGIN SCREEN OVERLAY ── -->
+  <div id="authOverlay">
+    <div class="login-box">
+      <img src="KARAM LOGO White.png" alt="Karam Shama" class="login-logo" />
+      <h2 class="login-title">لوحة تحكم معرض الأعمال</h2>
+      <p class="login-subtitle">يرجى إدخال كلمة المرور للوصول إلى إدارة المشاريع</p>
+      
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="adminPass">كلمة المرور السرية</label>
+          <div class="input-wrapper">
+            <input type="password" id="adminPass" class="form-control" placeholder="••••••••" required autofocus />
+            <i class="fas fa-eye password-toggle" onclick="togglePassVisibility('adminPass', this)"></i>
+          </div>
+          <div class="auth-error" id="authError">كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى!</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
+          <i class="fas fa-lock-open"></i> تسجيل الدخول للوحة التحكم
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── MAIN DASHBOARD VIEW ── -->
+  <div id="dashboardView" style="display: none;">
+    
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="container header-content">
+        <div class="brand-side">
+          <a href="index.html">
+            <img src="KARAM LOGO White.png" alt="Logo" class="brand-logo" />
+          </a>
+          <div class="brand-info">
+            <h1>
+              لوحة الإدارة 
+              <span class="cloud-status-badge offline" id="cloudStatusBadge" onclick="openCloudModal()" title="انقر لتعديل إعدادات السحابة">
+                <span class="dot"></span> <span id="cloudStatusText">فحص السحابة...</span>
+              </span>
+            </h1>
+            <p>إدارة وتعديل مشاريع معرض أعمال كرم شمعة</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a href="index.html" target="_blank" class="btn btn-secondary btn-sm" title="فتح الموقع في تبويب جديد">
+            <i class="fas fa-external-link-alt"></i> عرض الموقع
+          </a>
+          <button class="btn btn-cloud btn-sm" onclick="openCloudModal()" title="إعدادات وربط قاعدة بيانات Firebase Firestore السحابية">
+            <i class="fas fa-fire"></i> إعدادات Firebase
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="confirmSeedCloud()" title="رفع وترحيل المشاريع الـ 82 إلى السحابة">
+            <i class="fas fa-cloud-upload-alt"></i> رفع للسحابة 🚀
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="openPasswordModal()" title="تغيير كلمة المرور">
+            <i class="fas fa-key"></i> كلمة المرور
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="exportBackup()" title="تصدير ملف النسخة الاحتياطية">
+            <i class="fas fa-download"></i> تصدير JSON
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="triggerImport()" title="استيراد بيانات مشاريع">
+            <i class="fas fa-upload"></i> استيراد
+          </button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="handleFileImport(event)" />
+          <button class="btn btn-danger btn-sm" onclick="handleLogout()" title="تسجيل الخروج">
+            <i class="fas fa-sign-out-alt"></i> خروج
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Seeding Alert Banner (shows if cloud is connected but projects not synced yet) -->
+      <div id="seedBanner" class="cloud-banner" style="display:none;">
+        <div class="cloud-banner-txt">
+          <i class="fas fa-cloud-arrow-up"></i>
+          <div>
+            <div>قاعدة بيانات Firebase Firestore جاهزة ومتصلة! 🔥</div>
+            <div style="font-size:0.8rem;color:var(--gray);font-weight:400;">هل ترغب في رفع وترحيل جميع مشاريعك الحالية (82 مشروعاً) إلى السحابة بنقرة واحدة؟</div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="confirmSeedCloud()">
+          <i class="fas fa-rocket"></i> نعم، انقل المشاريع إلى السحابة الآن
+        </button>
+      </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid" id="statsGrid">
+          <!-- Rendered dynamically by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolbar Section -->
+    <section class="toolbar-section">
+      <div class="container">
+        <div class="toolbar-card">
+          <div class="toolbar-top">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="searchInput" placeholder="بحث بالاسم أو الكلمة الدلالية..." oninput="handleSearch()" />
+            </div>
+            
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-secondary" onclick="openCategoryModal()">
+                <i class="fas fa-folder-plus"></i> إضافة / إدارة الأقسام
+              </button>
+              <button class="btn btn-primary" onclick="openAddModal()">
+                <i class="fas fa-plus-circle"></i> إضافة مشروع جديد
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-pills" id="filterPills">
+            <!-- Rendered dynamically by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Grid Section -->
+    <section class="projects-section">
+      <div class="container">
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Rendered dynamically by JavaScript -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── MODAL: ADD / EDIT PROJECT ── -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle"><i class="fas fa-plus-circle"></i> إضافة مشروع جديد</h2>
+        <button class="modal-close" onclick="closeProjectModal()"><i class="fas fa-times"></i></button>
+      </div>
+
+      <form id="projectForm" onsubmit="handleSaveProject(event)">
+        <input type="hidden" id="editProjectId" value="" />
+
+        <div class="modal-body">
+          <!-- Project Title -->
+          <div class="form-group">
+            <label for="pTitle">عنوان المشروع *</label>
+            <input type="text" id="pTitle" class="form-control" placeholder="مثال: تصميم هوية شركة..." required />
+          </div>
+
+          <!-- Category Selection -->
+          <div class="form-group">
+            <label for="pCategory">القسم والتصنيف الرئيسي *</label>
+            <select id="pCategory" class="form-control" onchange="toggleCategorySpecificFields()" required>
+              <!-- Populated dynamically from PortfolioData.getCategories() -->
+            </select>
+          </div>
+
+          <!-- Subcategory / Tag -->
+          <div class="form-group">
+            <label for="pSubCategory">التصنيف الفرعي / التاج (Subcategory)</label>
+            <input type="text" id="pSubCategory" class="form-control" placeholder="مثال: Social Media أو Print Design أو Branding" />
+          </div>
+
+          <!-- Image / Media Source -->
+          <div class="form-group" id="imageInputGroup">
+            <label for="pImage">صورة المشروع (رابط URL أو رفع مباشر) *</label>
+            <div class="file-upload-row">
+              <input type="text" id="pImage" class="form-control" placeholder="Portfolio/... أو https://..." oninput="updateMediaPreview()" />
+              <label class="btn btn-secondary btn-upload" id="uploadImgBtn">
+                <i class="fas fa-cloud-arrow-up"></i> رفع صورة
+                <input type="file" id="pImageFile" accept="image/*" style="display:none;" onchange="handleMediaUpload(this, 'pImage', 'uploadImgBtn')" />
+              </label>
+            </div>
+            <small style="color:var(--gray);font-size:0.75rem;margin-top:4px;display:block;">
+              💡 عند رفع صورة، يتم رفعها تلقائياً إلى سحابة التخزين وتوليد رابط دائم للجميع.
+            </small>
+          </div>
+
+          <!-- Video Fields (only for reels) -->
+          <div id="videoFieldsGroup" style="display: none; background: rgba(0,0,0,0.3); padding: 14px; border-radius: 12px; border: 1px solid var(--border);">
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label for="pVideoUrl">مسار أو رابط ملف الفيديو (MP4) *</label>
+              <div class="file-upload-row">
+                <input type="text" id="pVideoUrl" class="form-control" placeholder="Portfolio/Reels/video.mp4 أو رابط فيديو" oninput="updateMediaPreview()" />
+                <label class="btn btn-secondary btn-upload" id="uploadVideoBtn">
+                  <i class="fas fa-video"></i> رفع فيديو
+                  <input type="file" id="pVideoFile" accept="video/*" style="display:none;" onchange="handleMediaUpload(this, 'pVideoUrl', 'uploadVideoBtn')" />
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="pPoster">صورة الغلاف / البوستر للفيديو (Poster)</label>
+              <div class="file-upload-row">
+                <input type="text" id="pPoster" class="form-control" placeholder="Portfolio/Reels/Cover/poster.jpg" oninput="updateMediaPreview()" />
+                <label class="btn btn-secondary btn-upload" id="uploadPosterBtn">
+                  <i class="fas fa-image"></i> رفع بوستر
+                  <input type="file" id="pPosterFile" accept="image/*" style="display:none;" onchange="handleMediaUpload(this, 'pPoster', 'uploadPosterBtn')" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Media Preview -->
+          <div class="form-group" style="margin-bottom: 0;">
+            <label>معاينة الوسائط المحددة</label>
+            <div class="preview-box" id="mediaPreviewBox">
+              <div class="placeholder"><i class="fas fa-image fa-2x"></i> ستظهر المعاينة هنا فور تحديد الصورة أو الفيديو</div>
+            </div>
+          </div>
+
+          <!-- Optional Link -->
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="pLink">رابط خارجي (Behance / Drive - اختياري)</label>
+            <input type="url" id="pLink" class="form-control" placeholder="https://behance.net/..." />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeProjectModal()">إلغاء</button>
+          <button type="submit" class="btn btn-primary" id="saveProjectBtn">
+            <i class="fas fa-cloud-arrow-up"></i> حفظ المشروع ونشره
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── MODAL: CLOUD SETTINGS (FIREBASE FIRESTORE + IMGBB) ── -->
+  <div class="modal-backdrop" id="cloudModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2><i class="fas fa-fire" style="color:#FFA000;"></i> إعدادات Firebase Firestore + ImgBB</h2>
+        <button class="modal-close" onclick="closeCloudModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="cloudConfigForm" onsubmit="handleSaveCloudConfig(event)">
+        <div class="modal-body">
+          <div style="background:rgba(255,160,0,0.08);border:1px solid rgba(255,160,0,0.3);border-radius:12px;padding:12px 16px;font-size:0.84rem;color:#ffe082;">
+            <i class="fas fa-bolt"></i> <strong>مجاني للأبد ولا يُغلق أبداً!</strong> الصق كود <code>firebaseConfig</code> من حسابك في Firebase هنا ليتم تعبئة الحقول تلقائياً.
+          </div>
+
+          <!-- Quick Paste Box -->
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="cfgQuickPaste">لصق سريع لكود firebaseConfig (اختياري — يملأ الحقول تلقائياً)</label>
+            <textarea id="cfgQuickPaste" class="form-control" rows="3" placeholder='الصق هنا: const firebaseConfig = { apiKey: "...", projectId: "...", ... };' oninput="parseFirebaseSnippet(this.value)" style="font-family:monospace;font-size:0.8rem;direction:ltr;text-align:left;"></textarea>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="cfgApiKey">API Key *</label>
+              <input type="text" id="cfgApiKey" class="form-control" placeholder="AIzaSy..." required style="direction:ltr;text-align:left;" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="cfgProjectId">Project ID *</label>
+              <input type="text" id="cfgProjectId" class="form-control" placeholder="karam-portfolio-xxxx" required style="direction:ltr;text-align:left;" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="cfgAuthDomain">Auth Domain</label>
+              <input type="text" id="cfgAuthDomain" class="form-control" placeholder="xxx.firebaseapp.com" style="direction:ltr;text-align:left;" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="cfgAppId">App ID</label>
+              <input type="text" id="cfgAppId" class="form-control" placeholder="1:123456:web:xxxx" style="direction:ltr;text-align:left;" />
+            </div>
+          </div>
+
+          <input type="hidden" id="cfgStorageBucket" value="" />
+          <input type="hidden" id="cfgMessagingSenderId" value="" />
+
+          <div class="form-group" style="margin-top:6px;margin-bottom:0;">
+            <label for="cfgImgbbKey">مفتاح ImgBB لرفع الصور مجاناً أونلاين (اختياري)</label>
+            <input type="text" id="cfgImgbbKey" class="form-control" placeholder="احصل عليه مجاناً من api.imgbb.com" style="direction:ltr;text-align:left;" />
+            <small style="color:var(--gray);font-size:0.75rem;">عند إضافته، أي صورة ترفعها من جهازك تتحول تلقائياً لرابط دائم وسريع لكل الزوار.</small>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeCloudModal()">إلغاء</button>
+          <button type="submit" class="btn btn-cloud" id="saveCloudBtn">
+            <i class="fas fa-check-circle"></i> حفظ واختبار الاتصال بـ Firebase
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── MODAL: ADD / MANAGE CATEGORIES ── -->
+  <div class="modal-backdrop" id="categoryModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2><i class="fas fa-folder-plus" style="color:var(--accent-glow);"></i> إضافة وإدارة الأقسام</h2>
+        <button class="modal-close" onclick="closeCategoryModal()"><i class="fas fa-times"></i></button>
+      </div>
+
+      <form id="categoryForm" onsubmit="handleAddCategory(event)">
+        <div class="modal-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="catArName">اسم القسم بالعربي (في لوحة التحكم) *</label>
+              <input type="text" id="catArName" class="form-control" placeholder="مثال: فيديوهات الذكاء الاصطناعي" required />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="catEnName">اسم القسم بالإنجليزي (في الموقع) *</label>
+              <input type="text" id="catEnName" class="form-control" placeholder="مثال: AI Videos" required style="direction:ltr;text-align:left;" />
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="catType">نوع المحتوى في القسم *</label>
+              <select id="catType" class="form-control">
+                <option value="image">صور وتصاميم (Images)</option>
+                <option value="video">فيديوهات (Videos / AI Videos)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="catIcon">أيقونة القسم</label>
+              <select id="catIcon" class="form-control">
+                <option value="fas fa-wand-magic-sparkles">✨ ذكاء اصطناعي / إبداع</option>
+                <option value="fas fa-video">🎬 فيديو وموشن</option>
+                <option value="fas fa-palette">🎨 تصميم وجرافيك</option>
+                <option value="fas fa-chart-pie">📊 إنفوجرافيك</option>
+                <option value="fas fa-landmark">🏛️ أعمال مؤسسية وحكومية</option>
+                <option value="fas fa-bullhorn">📢 حملات إعلانية</option>
+                <option value="fas fa-camera">📷 تصوير ومعالجة</option>
+                <option value="fas fa-layer-group">📁 قسم عام</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="addCategoryBtn" style="width:100%;">
+            <i class="fas fa-plus-circle"></i> إضافة القسم الجديد ونشره
+          </button>
+
+          <!-- Custom Categories List -->
+          <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:6px;">
+            <label style="display:block;font-size:0.88rem;font-weight:700;color:var(--gray);margin-bottom:10px;">الأقسام المضافة (المخصصة)</label>
+            <div id="customCategoriesList" style="display:flex;flex-direction:column;gap:8px;max-height:200px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── MODAL: CHANGE PASSWORD ── -->
+  <div class="modal-backdrop" id="passwordModal">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h2><i class="fas fa-key"></i> تغيير كلمة المرور</h2>
+        <button class="modal-close" onclick="closePasswordModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="pwdChangeForm" onsubmit="handleChangePassword(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="oldPwd">كلمة المرور الحالية</label>
+            <input type="password" id="oldPwd" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="newPwd">كلمة المرور الجديدة</label>
+            <input type="password" id="newPwd" class="form-control" required minlength="4" />
+          </div>
+          <div class="form-group">
+            <label for="confirmNewPwd">تأكيد كلمة المرور الجديدة</label>
+            <input type="password" id="confirmNewPwd" class="form-control" required minlength="4" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closePasswordModal()">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── LIGHTBOX MODAL FOR PREVIEWS ── -->
+  <div class="modal-backdrop" id="previewModal" onclick="closePreviewModal(event)">
+    <div style="max-width: 90vw; max-height: 90vh; position: relative;" onclick="event.stopPropagation()">
+      <button class="modal-close" style="position: absolute; top: -35px; right: 0; color: #fff; font-size: 1.5rem;" onclick="closePreviewModal()"><i class="fas fa-times"></i></button>
+      <div id="previewModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Firebase Compat CDN + Config + Projects Data Layer -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="config.js"></script>
+  <script src="projects-data.js"></script>
+
+  <script>
+    /* ── STATE ── */
+    let currentFilter = 'all';
+    let currentSearchTerm = '';
+
+    /* ── INITIALIZATION ── */
+    window.addEventListener('DOMContentLoaded', () => {
+      checkAuthentication();
+    });
+
+    function checkAuthentication() {
+      if (PortfolioData.auth.isLoggedIn()) {
+        showDashboard();
+      } else {
+        showAuth();
+      }
+    }
+
+    function showAuth() {
+      document.getElementById('authOverlay').style.display = 'flex';
+      document.getElementById('dashboardView').style.display = 'none';
+      setTimeout(() => document.getElementById('adminPass')?.focus(), 200);
+    }
+
+    async function showDashboard() {
+      document.getElementById('authOverlay').style.display = 'none';
+      document.getElementById('dashboardView').style.display = 'block';
+      updateCloudStatus();
+      
+      // Load initial local data immediately
+      refreshDashboard();
+
+      // If cloud is ready, fetch fresh data and check seed status
+      if (PortfolioData.isCloudReady()) {
+        await syncCloudData();
+      }
+    }
+
+    function updateCloudStatus() {
+      const badge = document.getElementById('cloudStatusBadge');
+      const text = document.getElementById('cloudStatusText');
+      if (PortfolioData.isCloudReady()) {
+        badge.className = 'cloud-status-badge connected';
+        text.textContent = 'متصل بالسحابة 🟢';
+      } else {
+        badge.className = 'cloud-status-badge offline';
+        text.textContent = 'سحابة غير متصلة 🟡';
+      }
+    }
+
+    async function syncCloudData() {
+      const projects = await PortfolioData.fetchFromCloud();
+      if (projects !== null) {
+        // If connected and cloud is completely empty, show seed banner
+        const banner = document.getElementById('seedBanner');
+        if (projects.length === 0 && banner) {
+          banner.style.display = 'flex';
+        } else if (banner) {
+          banner.style.display = 'none';
+        }
+        refreshDashboard();
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('adminPass').value;
+      const errorEl = document.getElementById('authError');
+
+      if (PortfolioData.auth.login(pass)) {
+        errorEl.style.display = 'none';
+        showToast('مرحباً بك يا كرم! تم تسجيل الدخول بنجاح', 'success');
+        showDashboard();
+      } else {
+        errorEl.style.display = 'block';
+        showToast('كلمة المرور غير صحيحة!', 'error');
+      }
+    }
+
+    function handleLogout() {
+      PortfolioData.auth.logout();
+      showToast('تم تسجيل الخروج بنجاح', 'info');
+      showAuth();
+    }
+
+    function togglePassVisibility(inputId, icon) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    /* ── DASHBOARD RENDERING ── */
+    function isVideoCategory(catId) {
+      const map = PortfolioData.getCategoryMap();
+      return !!(map[catId] && map[catId].type === 'video');
+    }
+
+    function refreshDashboard() {
+      renderCategoryControls();
+      renderProjects();
+    }
+
+    function renderCategoryControls() {
+      const all = PortfolioData.getAll();
+      const categories = PortfolioData.getCategories();
+
+      // 1. Render Stats Grid dynamically
+      const statsGrid = document.getElementById('statsGrid');
+      if (statsGrid) {
+        let statsHtml = `
+          <div class="stat-card ${currentFilter === 'all' ? 'active' : ''}" data-cat="all" onclick="setCategoryFilter('all')">
+            <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+            <div class="stat-info">
+              <div class="stat-num">${all.length}</div>
+              <div class="stat-lbl">إجمالي المشاريع</div>
+            </div>
+          </div>
+        `;
+        statsHtml += categories.map(c => {
+          const count = all.filter(p => p.category === c.id).length;
+          return `
+            <div class="stat-card ${currentFilter === c.id ? 'active' : ''}" data-cat="${c.id}" onclick="setCategoryFilter('${c.id}')">
+              <div class="stat-icon"><i class="${c.icon}"></i></div>
+              <div class="stat-info">
+                <div class="stat-num">${count}</div>
+                <div class="stat-lbl">${escapeHtml(c.shortName || c.name)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        statsGrid.innerHTML = statsHtml;
+      }
+
+      // 2. Render Filter Pills dynamically
+      const pills = document.getElementById('filterPills');
+      if (pills) {
+        let pillsHtml = `
+          <button class="pill-btn ${currentFilter === 'all' ? 'active' : ''}" data-cat="all" onclick="setCategoryFilter('all')">
+            <i class="fas fa-th"></i> كل المشاريع
+          </button>
+        `;
+        pillsHtml += categories.map(c => `
+          <button class="pill-btn ${currentFilter === c.id ? 'active' : ''}" data-cat="${c.id}" onclick="setCategoryFilter('${c.id}')">
+            <i class="${c.icon}"></i> ${escapeHtml(c.name)}
+          </button>
+        `).join('');
+        pills.innerHTML = pillsHtml;
+      }
+
+      // 3. Populate Add/Edit Project <select id="pCategory">
+      const select = document.getElementById('pCategory');
+      if (select) {
+        const prevVal = select.value;
+        select.innerHTML = categories.map(c => `
+          <option value="${c.id}">${escapeHtml(c.name)} (${escapeHtml(c.enName)})</option>
+        `).join('');
+        if (prevVal && categories.some(c => c.id === prevVal)) {
+          select.value = prevVal;
+        }
+      }
+    }
+
+    function setCategoryFilter(cat) {
+      currentFilter = cat;
+
+      document.querySelectorAll('.pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+
+      document.querySelectorAll('.stat-card').forEach(card => {
+        card.classList.toggle('active', card.dataset.cat === cat);
+      });
+
+      renderProjects();
+    }
+
+    function handleSearch() {
+      currentSearchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const container = document.getElementById('projectsGrid');
+      const catMap = PortfolioData.getCategoryMap();
+      let projects = PortfolioData.getAll();
+
+      // Category filter
+      if (currentFilter !== 'all') {
+        projects = projects.filter(p => p.category === currentFilter);
+      }
+
+      // Search filter
+      if (currentSearchTerm) {
+        projects = projects.filter(p => {
+          const t = (p.title || '').toLowerCase();
+          const sub = (p.subCategory || '').toLowerCase();
+          const desc = (p.description || '').toLowerCase();
+          return t.includes(currentSearchTerm) || sub.includes(currentSearchTerm) || desc.includes(currentSearchTerm);
+        });
+      }
+
+      if (projects.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-folder-open"></i>
+            <h3>لا توجد مشاريع مطابقة</h3>
+            <p>لم يتم العثور على أي نتائج في هذا القسم أو البحث الحالي.</p>
+            <button class="btn btn-primary" onclick="openAddModal()">
+              <i class="fas fa-plus"></i> إضافة مشروع جديد
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = projects.map(p => {
+        const catMeta = catMap[p.category] || { name: p.category, icon: 'fas fa-palette', type: 'image' };
+        const isVideo = catMeta.type === 'video';
+        const thumbSrc = isVideo ? (p.poster || 'KARAM LOGO Circle.png') : (p.image || 'KARAM LOGO Circle.png');
+
+        return `
+          <div class="p-item" id="card_${p.id}">
+            <div class="p-thumb-wrap" onclick="previewMedia('${p.id}')" title="انقر للمعاينة المكبرة">
+              <img src="${thumbSrc}" alt="${escapeHtml(p.title)}" class="p-thumb" loading="lazy" onerror="this.src='KARAM LOGO Circle.png'" />
+              ${isVideo ? '<div class="p-video-badge"><i class="fas fa-play"></i></div>' : ''}
+              <span class="p-cat-tag">${catMeta.name}</span>
+            </div>
+
+            <div class="p-content">
+              <div>
+                <div class="p-title" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</div>
+                <div class="p-meta">
+                  <span>${escapeHtml(p.subCategory || catMeta.enName || '')}</span>
+                  ${p.link ? `<a href="${p.link}" target="_blank" style="color:var(--accent-glow);" title="رابط خارجي"><i class="fas fa-external-link-alt"></i></a>` : ''}
+                </div>
+              </div>
+
+              <div class="p-actions">
+                <button class="btn btn-secondary btn-sm" onclick="openEditModal('${p.id}')">
+                  <i class="fas fa-edit"></i> تعديل
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDeleteProject('${p.id}')">
+                  <i class="fas fa-trash-alt"></i> حذف
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ── MODAL ADD / EDIT ── */
+    function openAddModal() {
+      document.getElementById('modalTitle').innerHTML = '<i class="fas fa-plus-circle"></i> إضافة مشروع جديد';
+      document.getElementById('editProjectId').value = '';
+      document.getElementById('projectForm').reset();
+      
+      if (currentFilter !== 'all') {
+        document.getElementById('pCategory').value = currentFilter;
+      } else {
+        document.getElementById('pCategory').value = 'socialMedia';
+      }
+
+      toggleCategorySpecificFields();
+      updateMediaPreview();
+      document.getElementById('projectModal').classList.add('open');
+    }
+
+    function openEditModal(id) {
+      const p = PortfolioData.getById(id);
+      if (!p) return;
+
+      document.getElementById('modalTitle').innerHTML = '<i class="fas fa-edit"></i> تعديل المشروع';
+      document.getElementById('editProjectId').value = p.id;
+      document.getElementById('pTitle').value = p.title || '';
+      document.getElementById('pCategory').value = p.category || 'socialMedia';
+      document.getElementById('pSubCategory').value = p.subCategory || '';
+      document.getElementById('pImage').value = p.image || '';
+      document.getElementById('pVideoUrl').value = p.videoUrl || '';
+      document.getElementById('pPoster').value = p.poster || '';
+      document.getElementById('pLink').value = p.link || '';
+
+      toggleCategorySpecificFields();
+      updateMediaPreview();
+      document.getElementById('projectModal').classList.add('open');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.remove('open');
+    }
+
+    function toggleCategorySpecificFields() {
+      const cat = document.getElementById('pCategory').value;
+      const isVideo = isVideoCategory(cat);
+      const videoFields = document.getElementById('videoFieldsGroup');
+      const imageGroup = document.getElementById('imageInputGroup');
+
+      if (isVideo) {
+        videoFields.style.display = 'block';
+        imageGroup.style.display = 'none';
+        document.getElementById('pImage').removeAttribute('required');
+      } else {
+        videoFields.style.display = 'none';
+        imageGroup.style.display = 'block';
+        document.getElementById('pImage').setAttribute('required', 'required');
+      }
+      updateMediaPreview();
+    }
+
+    function updateMediaPreview() {
+      const cat = document.getElementById('pCategory').value;
+      const isVideo = isVideoCategory(cat);
+      const box = document.getElementById('mediaPreviewBox');
+
+      if (isVideo) {
+        const vUrl = document.getElementById('pVideoUrl').value.trim();
+        const poster = document.getElementById('pPoster').value.trim();
+        if (vUrl || poster) {
+          box.innerHTML = `<video src="${vUrl}" poster="${poster}" controls style="max-height:100%;"></video>`;
+        } else {
+          box.innerHTML = `<div class="placeholder"><i class="fas fa-video fa-2x"></i> أدخل مسار الفيديو أو صورة الغلاف لمعاينته</div>`;
+        }
+      } else {
+        const imgUrl = document.getElementById('pImage').value.trim();
+        if (imgUrl) {
+          box.innerHTML = `<img src="${imgUrl}" alt="معاينة" style="max-height:100%;" onerror="this.src='KARAM LOGO Circle.png'" />`;
+        } else {
+          box.innerHTML = `<div class="placeholder"><i class="fas fa-image fa-2x"></i> ستظهر المعاينة هنا فور تحديد الصورة</div>`;
+        }
+      }
+    }
+
+    /* ── FILE UPLOAD (DIRECT TO SUPABASE STORAGE OR LOCAL) ── */
+    async function handleMediaUpload(input, targetInputId, btnId) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const btn = document.getElementById(btnId);
+      const origHtml = btn.innerHTML;
+
+      btn.innerHTML = `<span class="upload-spinner"></span> جارٍ الرفع...`;
+      btn.style.pointerEvents = 'none';
+
+      try {
+        const res = await PortfolioData.uploadMedia(file);
+        if (res.error) {
+          showToast(res.error, 'error');
+        } else {
+          document.getElementById(targetInputId).value = res.url;
+          updateMediaPreview();
+          if (res.isCloud) {
+            showToast(res.message || 'تم رفع الصورة إلى السحابة بنجاح! ☁️', 'cloud');
+          } else if (res.warning) {
+            showToast(res.warning, 'error');
+          } else {
+            showToast(res.message || 'تم تحميل الصورة بنجاح', 'info');
+          }
+        }
+      } catch (err) {
+        showToast('فشل رفع الملف: ' + err.message, 'error');
+      } finally {
+        btn.innerHTML = origHtml;
+        btn.style.pointerEvents = '';
+        input.value = ''; // reset file input
+      }
+    }
+
+    async function handleSaveProject(e) {
+      e.preventDefault();
+      const saveBtn = document.getElementById('saveProjectBtn');
+      const origBtnText = saveBtn.innerHTML;
+      saveBtn.innerHTML = `<span class="upload-spinner"></span> جارٍ الحفظ والنشر...`;
+      saveBtn.disabled = true;
+
+      const editId = document.getElementById('editProjectId').value;
+      const cat = document.getElementById('pCategory').value;
+      const catMap = PortfolioData.getCategoryMap();
+      const isVideo = isVideoCategory(cat);
+
+      const projectData = {
+        title: document.getElementById('pTitle').value.trim(),
+        category: cat,
+        subCategory: document.getElementById('pSubCategory').value.trim() || (catMap[cat] ? catMap[cat].enName : ''),
+        image: isVideo ? '' : document.getElementById('pImage').value.trim(),
+        videoUrl: isVideo ? document.getElementById('pVideoUrl').value.trim() : '',
+        poster: isVideo ? document.getElementById('pPoster').value.trim() : '',
+        link: document.getElementById('pLink').value.trim()
+      };
+
+      try {
+        if (editId) {
+          await PortfolioData.update(editId, projectData);
+          showToast('تم تحديث المشروع ونشره بنجاح 💾', 'success');
+        } else {
+          await PortfolioData.add(projectData);
+          showToast('تمت إضافة المشروع الجديد ونشره للجميع بنجاح ✨', 'success');
+        }
+
+        closeProjectModal();
+        refreshDashboard();
+      } catch (err) {
+        showToast('حدث خطأ أثناء الحفظ: ' + err.message, 'error');
+      } finally {
+        saveBtn.innerHTML = origBtnText;
+        saveBtn.disabled = false;
+      }
+    }
+
+    async function confirmDeleteProject(id) {
+      const p = PortfolioData.getById(id);
+      if (!p) return;
+
+      if (confirm(`هل أنت متأكد من حذف المشروع: "${p.title}"؟\nسيتم حذفه من الموقع وقاعدة البيانات السحابية فوراً!`)) {
+        await PortfolioData.delete(id);
+        showToast('تم حذف المشروع بنجاح 🗑️', 'info');
+        refreshDashboard();
+      }
+    }
+
+    /* ── SEEDING TO CLOUD ── */
+    async function confirmSeedCloud() {
+      if (!PortfolioData.isCloudReady()) {
+        openCloudModal();
+        showToast('يرجى ربط Firebase Firestore وحفظ بيانات الاعتماد أولاً', 'info');
+        return;
+      }
+
+      if (confirm('هل ترغب في رفع وترحيل جميع مشاريعك الحالية (82 مشروعاً) إلى قاعدة بيانات Firebase Firestore؟\nستصبح جميع أعمالك محفوظة سحابياً للأبد ومتاحة لجميع الزوار أونلاين.')) {
+        showToast('جارٍ رفع وترحيل المشاريع إلى Firebase... ⏳', 'info');
+        const res = await PortfolioData.seedCloudWithDefaults();
+        if (res.success) {
+          showToast(res.message, 'cloud');
+          const banner = document.getElementById('seedBanner');
+          if (banner) banner.style.display = 'none';
+          refreshDashboard();
+        } else {
+          showToast(res.message, 'error');
+        }
+      }
+    }
+
+    /* ── CLOUD SETTINGS MODAL (FIREBASE + IMGBB) ── */
+    function parseFirebaseSnippet(text) {
+      if (!text) return;
+      const extract = (key) => {
+        const m = text.match(new RegExp(key + '\\s*:\\s*["\']([^"\']+)["\']'));
+        return m ? m[1] : '';
+      };
+      const apiKey = extract('apiKey');
+      const authDomain = extract('authDomain');
+      const projectId = extract('projectId');
+      const storageBucket = extract('storageBucket');
+      const messagingSenderId = extract('messagingSenderId');
+      const appId = extract('appId');
+
+      if (apiKey) document.getElementById('cfgApiKey').value = apiKey;
+      if (authDomain) document.getElementById('cfgAuthDomain').value = authDomain;
+      if (projectId) document.getElementById('cfgProjectId').value = projectId;
+      if (storageBucket) document.getElementById('cfgStorageBucket').value = storageBucket;
+      if (messagingSenderId) document.getElementById('cfgMessagingSenderId').value = messagingSenderId;
+      if (appId) document.getElementById('cfgAppId').value = appId;
+    }
+
+    function openCloudModal() {
+      const cfg = PortfolioData.getCloudConfig() || {};
+      const fb = cfg.firebase || {};
+      document.getElementById('cfgQuickPaste').value = '';
+      document.getElementById('cfgApiKey').value = fb.apiKey || '';
+      document.getElementById('cfgProjectId').value = fb.projectId || '';
+      document.getElementById('cfgAuthDomain').value = fb.authDomain || '';
+      document.getElementById('cfgAppId').value = fb.appId || '';
+      document.getElementById('cfgStorageBucket').value = fb.storageBucket || '';
+      document.getElementById('cfgMessagingSenderId').value = fb.messagingSenderId || '';
+      document.getElementById('cfgImgbbKey').value = cfg.imgbbApiKey || '';
+      document.getElementById('cloudModal').classList.add('open');
+    }
+
+    function closeCloudModal() {
+      document.getElementById('cloudModal').classList.remove('open');
+    }
+
+    async function handleSaveCloudConfig(e) {
+      e.preventDefault();
+      const saveBtn = document.getElementById('saveCloudBtn');
+      const origText = saveBtn.innerHTML;
+      saveBtn.innerHTML = `<span class="upload-spinner"></span> جارٍ اختبار الاتصال...`;
+      saveBtn.disabled = true;
+
+      const fbConfig = {
+        apiKey: document.getElementById('cfgApiKey').value.trim(),
+        projectId: document.getElementById('cfgProjectId').value.trim(),
+        authDomain: document.getElementById('cfgAuthDomain').value.trim(),
+        appId: document.getElementById('cfgAppId').value.trim(),
+        storageBucket: document.getElementById('cfgStorageBucket').value.trim(),
+        messagingSenderId: document.getElementById('cfgMessagingSenderId').value.trim()
+      };
+      const imgbbKey = document.getElementById('cfgImgbbKey').value.trim();
+
+      const testRes = await PortfolioData.testConnection(fbConfig);
+      saveBtn.innerHTML = origText;
+      saveBtn.disabled = false;
+
+      if (testRes.success) {
+        PortfolioData.saveCloudConfig(fbConfig, imgbbKey);
+        updateCloudStatus();
+        closeCloudModal();
+        showToast('تم الاتصال بـ Firebase Firestore وحفظ الإعدادات بنجاح! 🔥', 'cloud');
+        await syncCloudData();
+      } else {
+        showToast(testRes.message, 'error');
+      }
+    }
+
+    /* ── CATEGORY MANAGEMENT MODAL ── */
+    function openCategoryModal() {
+      document.getElementById('categoryForm').reset();
+      renderCustomCategoriesList();
+      document.getElementById('categoryModal').classList.add('open');
+    }
+
+    function closeCategoryModal() {
+      document.getElementById('categoryModal').classList.remove('open');
+    }
+
+    function renderCustomCategoriesList() {
+      const listEl = document.getElementById('customCategoriesList');
+      const custom = PortfolioData.getCustomCategories();
+      const allProjects = PortfolioData.getAll();
+
+      if (custom.length === 0) {
+        listEl.innerHTML = `<div style="color:var(--muted);font-size:0.84rem;text-align:center;padding:12px;border:1px dashed var(--border);border-radius:10px;">لم تقم بإضافة أي أقسام مخصصة بعد. الأقسام الـ 6 الأساسية تعمل افتراضياً.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = custom.map(c => {
+        const count = allProjects.filter(p => p.category === c.id).length;
+        const typeLabel = c.type === 'video' ? 'فيديو' : 'صور';
+        return `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0E0E0C;border:1px solid var(--border);border-radius:10px;padding:10px 14px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <i class="${c.icon}" style="color:var(--accent-glow);font-size:1.1rem;"></i>
+              <div>
+                <div style="font-size:0.9rem;font-weight:700;">${escapeHtml(c.name)} <span style="color:var(--gray);font-size:0.78rem;font-weight:400;">(${escapeHtml(c.enName)})</span></div>
+                <div style="font-size:0.74rem;color:var(--gray);">النوع: ${typeLabel} · عدد المشاريع: ${count}</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeleteCategory('${c.id}')" title="حذف القسم">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function handleAddCategory(e) {
+      e.preventDefault();
+      const btn = document.getElementById('addCategoryBtn');
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = `<span class="upload-spinner"></span> جارٍ إضافة القسم...`;
+      btn.disabled = true;
+
+      try {
+        const newCat = await PortfolioData.addCategory({
+          name: document.getElementById('catArName').value.trim(),
+          enName: document.getElementById('catEnName').value.trim(),
+          type: document.getElementById('catType').value,
+          icon: document.getElementById('catIcon').value
+        });
+        document.getElementById('categoryForm').reset();
+        renderCustomCategoriesList();
+        refreshDashboard();
+        showToast(`تمت إضافة قسم "${newCat.name}" ونشره بنجاح! ✨`, 'success');
+      } catch (err) {
+        showToast('حدث خطأ: ' + err.message, 'error');
+      } finally {
+        btn.innerHTML = origHtml;
+        btn.disabled = false;
+      }
+    }
+
+    async function confirmDeleteCategory(catId) {
+      const catMap = PortfolioData.getCategoryMap();
+      const cat = catMap[catId];
+      if (!cat) return;
+
+      const count = PortfolioData.getByCategory(catId).length;
+      const warn = count > 0 ? `\nتنبيه: يوجد ${count} مشروع داخل هذا القسم (ستبقى محفوظة لكن القسم سيختفي من الموقع).` : '';
+      if (confirm(`هل أنت متأكد من حذف القسم "${cat.name}"؟${warn}`)) {
+        await PortfolioData.deleteCategory(catId);
+        if (currentFilter === catId) currentFilter = 'all';
+        renderCustomCategoriesList();
+        refreshDashboard();
+        showToast('تم حذف القسم بنجاح 🗑️', 'info');
+      }
+    }
+
+    /* ── PREVIEW LIGHTBOX ── */
+    function previewMedia(id) {
+      const p = PortfolioData.getById(id);
+      if (!p) return;
+      const modal = document.getElementById('previewModal');
+      const content = document.getElementById('previewModalContent');
+
+      if (isVideoCategory(p.category) || p.videoUrl) {
+        content.innerHTML = `
+          <video src="${p.videoUrl}" poster="${p.poster}" controls autoplay style="max-height:80vh; max-width:85vw; border-radius:12px; box-shadow:0 0 30px rgba(0,0,0,0.8);"></video>
+          <div style="color:#fff; text-align:center; margin-top:10px; font-weight:700;">${escapeHtml(p.title)}</div>
+        `;
+      } else {
+        content.innerHTML = `
+          <img src="${p.image}" alt="${escapeHtml(p.title)}" style="max-height:80vh; max-width:85vw; border-radius:12px; box-shadow:0 0 30px rgba(0,0,0,0.8);" onerror="this.src='KARAM LOGO Circle.png'" />
+          <div style="color:#fff; text-align:center; margin-top:10px; font-weight:700;">${escapeHtml(p.title)}</div>
+        `;
+      }
+      modal.classList.add('open');
+    }
+
+    function closePreviewModal(e) {
+      const modal = document.getElementById('previewModal');
+      const video = modal.querySelector('video');
+      if (video) video.pause();
+      modal.classList.remove('open');
+    }
+
+    /* ── PASSWORD CHANGE ── */
+    function openPasswordModal() {
+      document.getElementById('pwdChangeForm').reset();
+      document.getElementById('passwordModal').classList.add('open');
+    }
+
+    function closePasswordModal() {
+      document.getElementById('passwordModal').classList.remove('open');
+    }
+
+    function handleChangePassword(e) {
+      e.preventDefault();
+      const oldP = document.getElementById('oldPwd').value;
+      const newP = document.getElementById('newPwd').value;
+      const confirmP = document.getElementById('confirmNewPwd').value;
+
+      if (newP !== confirmP) {
+        showToast('كلمة المرور الجديدة وتأكيدها غير متطابقين!', 'error');
+        return;
+      }
+
+      const res = PortfolioData.auth.changePassword(oldP, newP);
+      if (res.success) {
+        showToast(res.message, 'success');
+        closePasswordModal();
+      } else {
+        showToast(res.message, 'error');
+      }
+    }
+
+    /* ── EXPORT / IMPORT ── */
+    function exportBackup() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(PortfolioData.exportJSON());
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `portfolio_backup_${new Date().toISOString().slice(0,10)}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showToast('تم تصدير ملف النسخة الاحتياطية بنجاح 📥', 'success');
+    }
+
+    function triggerImport() {
+      document.getElementById('importFileInput').click();
+    }
+
+    async function handleFileImport(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async function(evt) {
+        const success = await PortfolioData.importJSON(evt.target.result);
+        if (success) {
+          showToast('تم استيراد بيانات المشاريع بنجاح ✅', 'success');
+          refreshDashboard();
+        } else {
+          showToast('فشل الاستيراد! الملف المحدد ليس بصيغة JSON صحيحة', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    /* ── TOAST HELPER ── */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      
+      let icon = 'fas fa-info-circle';
+      if (type === 'success') icon = 'fas fa-check-circle';
+      if (type === 'error') icon = 'fas fa-exclamation-triangle';
+      if (type === 'cloud') icon = 'fas fa-cloud';
+
+      toast.innerHTML = `<i class="${icon}"></i> <span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => toast.classList.add('show'), 20);
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+      }, 3500);
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
